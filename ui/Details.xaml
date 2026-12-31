@@ -1,0 +1,874 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize" ShowInTaskbar="True"
+    Width="836" Height="636" FontFamily="Segoe UI, Microsoft YaHei UI" Title="Codex Pulse · 会话明细"
+    UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" SnapsToDevicePixels="True">
+  <Border Margin="7" Background="{StaticResource Bg}" CornerRadius="18" BorderBrush="#354051" BorderThickness="1">
+    <Border.Effect><DropShadowEffect Color="Black" BlurRadius="12" ShadowDepth="2" Opacity="0.32"/></Border.Effect>
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="58"/><RowDefinition Height="1"/><RowDefinition/>
+      </Grid.RowDefinitions>
+      <Grid Name="Header" Background="Transparent" Margin="21,0,14,0">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+          <Path Data="M0 9 L4 9 7 2 11 16 14 9 18 9" Stroke="{StaticResource Mint}" StrokeThickness="2"
+              VerticalAlignment="Center" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+          <TextBlock Text="Codex Pulse" Margin="8,0,12,0" FontFamily="Segoe UI Semibold" FontSize="16"/>
+        </StackPanel>
+        <Viewbox Grid.Column="1" StretchDirection="DownOnly" Stretch="Uniform" HorizontalAlignment="Left" Margin="0,0,6,0">
+         <StackPanel Orientation="Horizontal" Name="PageTabs">
+          <Button Name="SessionsTab" Content="会话明细" Padding="7,6" Margin="0,0,2,0"/>
+          <Button Name="LiveTab" Content="实时会话" Padding="7,6" Margin="0,0,2,0"/>
+          <Button Name="ReviewTab" Content="任务复盘" Padding="7,6" Margin="0,0,2,0"/>
+          <Button Name="AttributionTab" Content="消耗归因" Padding="7,6" Margin="0,0,2,0"/>
+          <Button Name="ProjectsTab" Content="项目分析" Padding="7,6" Margin="0,0,2,0"/>
+          <Button Name="CalendarTab" Content="用量日历" Padding="7,6" Margin="0,0,2,0"/>
+          <Button Name="CacheTab" Content="压缩与缓存" Padding="7,6" Margin="0,0,2,0"/>
+          <Button Name="ForecastTab" Content="额度预测" Padding="7,6" Margin="0,0,2,0"/>
+          <Button Name="AccountTab" Content="账户日统计" Padding="7,6" Margin="0,0,2,0"/>
+          <Button Name="AlertsTab" Content="通知" Padding="7,6"/>
+         </StackPanel>
+        </Viewbox>
+        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+          <Button Name="Settings" Style="{StaticResource Icon}" Content="&#xE713;" ToolTip="设置与监控自检"/>
+          <Button Name="Refresh" Style="{StaticResource Icon}" Content="&#xE72C;" ToolTip="刷新"/>
+          <Button Name="Close" Style="{StaticResource Icon}" Content="&#xE711;" ToolTip="关闭明细"/>
+        </StackPanel>
+      </Grid>
+      <Border Grid.Row="1" Background="{StaticResource Stroke}"/>
+      <Grid Grid.Row="2" Name="Sessions" Margin="21,0,21,16">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="58"/><RowDefinition Height="72"/><RowDefinition Height="42"/>
+          <RowDefinition Height="*"/><RowDefinition Height="89"/><RowDefinition Height="23"/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <Border Background="{StaticResource Surface}" CornerRadius="9" Padding="3">
+            <StackPanel Orientation="Horizontal">
+              <Button Name="Day" Content="今日" ToolTip="回到今天"/>
+              <Button Name="Week" Content="本周" ToolTip="回到本周"/>
+              <Button Name="All" Content="全部"/>
+            </StackPanel>
+          </Border>
+          <StackPanel Orientation="Horizontal" Name="Paging" Margin="7,0">
+            <Button Name="Back" Style="{StaticResource Icon}" Content="&#xE76B;" FontSize="11" ToolTip="上一日 / 周"/>
+            <TextBlock Name="Dates" TextAlignment="Center" Width="114" FontSize="12"/>
+            <Button Name="Next" Style="{StaticResource Icon}" Content="&#xE76C;" FontSize="11" ToolTip="下一日 / 周"/>
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+          <Button Name="Split" Content="拆分子会话" Margin="0,0,9,0" ToolTip="默认将子会话及自动审查归入主会话。开启后，每条线程单独计算。"/>
+          <Border Background="{StaticResource Surface}" Padding="10,6" CornerRadius="7" Width="193" BorderThickness="1" BorderBrush="{StaticResource Stroke}">
+            <DockPanel>
+              <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" FontSize="13" Foreground="{StaticResource Muted}" Margin="0,0,8,0"/>
+              <Grid>
+                <TextBlock Name="Hint" Text="搜索会话、项目或 ID" Style="{StaticResource Small}"/>
+                <TextBox Name="Search" Background="Transparent" Foreground="{StaticResource Ink}" CaretBrush="{StaticResource Mint}" Padding="0"
+                         FontSize="12" BorderThickness="0" VerticalContentAlignment="Center" MaxLength="200"/>
+              </Grid>
+            </DockPanel>
+          </Border>
+        </StackPanel>
+        <Border Grid.Row="1" Background="{StaticResource Surface}" CornerRadius="11" Padding="16,8">
+          <UniformGrid Columns="5">
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Name="TotalCaption" Text="总 Token" Style="{StaticResource Caption}"/>
+              <TextBlock Name="Total" FontSize="21" Style="{StaticResource Figure}" Foreground="{StaticResource Mint}"/>
+            </StackPanel>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="输入" Style="{StaticResource Caption}"/>
+              <TextBlock Name="Input" FontSize="21" Style="{StaticResource Figure}"/>
+            </StackPanel>
+            <StackPanel VerticalAlignment="Center" ToolTip="缓存命中 Token 已包含在输入中">
+              <TextBlock Text="其中缓存命中" Style="{StaticResource Caption}"/>
+              <TextBlock Name="Cached" FontSize="21" Style="{StaticResource Figure}" Foreground="{StaticResource Blue}"/>
+            </StackPanel>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="输出" Style="{StaticResource Caption}"/>
+              <TextBlock Name="Output" FontSize="21" Style="{StaticResource Figure}"/>
+            </StackPanel>
+            <StackPanel VerticalAlignment="Center" ToolTip="推理 Token 已包含在输出中">
+              <TextBlock Text="其中推理" Style="{StaticResource Caption}"/>
+              <TextBlock Name="Reason" FontSize="21" Style="{StaticResource Figure}" Foreground="{StaticResource Blue}"/>
+            </StackPanel>
+          </UniformGrid>
+        </Border>
+        <Grid Grid.Row="2" Margin="10,0,21,0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/><ColumnDefinition Width="95"/><ColumnDefinition Width="83"/>
+            <ColumnDefinition Width="87"/><ColumnDefinition Width="120"/>
+          </Grid.ColumnDefinitions>
+          <TextBlock Name="Count" Style="{StaticResource Caption}"/>
+          <Button Grid.Column="1" Name="SortTime" Content="最近活动" HorizontalAlignment="Right" Padding="4,4" VerticalAlignment="Center"/>
+          <TextBlock Grid.Column="2" Text="缓存率" Style="{StaticResource Caption}" HorizontalAlignment="Right" ToolTip="缓存命中输入 / 输入"/>
+          <TextBlock Grid.Column="3" Name="RateHeader" Text="tok/s" Style="{StaticResource Caption}" HorizontalAlignment="Right"/>
+          <Button Grid.Column="4" Name="SortUsage" Content="总 Token ↓" HorizontalAlignment="Right" Padding="4,4" VerticalAlignment="Center"/>
+        </Grid>
+        <ListBox Grid.Row="3" Name="Rows" Background="Transparent" BorderThickness="0" Padding="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+            ScrollViewer.VerticalScrollBarVisibility="Visible" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <Grid Height="51" Margin="10,0,12,0" ToolTip="{Binding Tip}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/><ColumnDefinition Width="95"/><ColumnDefinition Width="83"/>
+                  <ColumnDefinition Width="87"/><ColumnDefinition Width="120"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                  <TextBlock Text="{Binding Title}"/>
+                  <TextBlock Text="{Binding Subtitle}" Style="{StaticResource Small}" Margin="0,2,0,0"/>
+                </StackPanel>
+                <TextBlock Grid.Column="1" Text="{Binding Last}" Style="{StaticResource Caption}" HorizontalAlignment="Right"/>
+                <TextBlock Grid.Column="2" Text="{Binding Cache}" Foreground="{StaticResource Blue}" HorizontalAlignment="Right"/>
+                <TextBlock Grid.Column="3" Text="{Binding Speed}" Foreground="{StaticResource Mint}" HorizontalAlignment="Right"/>
+                <TextBlock Grid.Column="4" Text="{Binding Amount}" FontFamily="Segoe UI Semibold" FontSize="14" HorizontalAlignment="Right"/>
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock Grid.Row="3" Name="Empty" HorizontalAlignment="Center" Foreground="{StaticResource Quiet}" Text="该时段没有用量记录"/>
+        <Border Grid.Row="4" Background="{StaticResource Surface}" Margin="0,9,0,0" CornerRadius="11" Padding="13,8">
+          <StackPanel VerticalAlignment="Center">
+            <DockPanel>
+              <Button DockPanel.Dock="Right" Name="CopyId" Content="复制 ID" Padding="6,2" FontSize="11"/>
+              <Button DockPanel.Dock="Right" Name="RowReview" Content="任务复盘  ›" Foreground="{StaticResource Mint}" Padding="9,2" FontSize="11"/>
+              <Button DockPanel.Dock="Right" Name="RowCache" Content="压缩与缓存  ›" Foreground="{StaticResource Blue}" Padding="9,2" FontSize="11" ToolTip="只查看选中线程，不含其他子会话"/>
+              <TextBlock Name="Selection" FontSize="12" Foreground="{StaticResource Mint}"/>
+            </DockPanel>
+            <TextBlock Name="Breakdown" FontSize="12" Margin="0,2,0,2"/>
+            <TextBlock Name="SelectedMeta" Style="{StaticResource Small}"/>
+          </StackPanel>
+        </Border>
+        <TextBlock Grid.Row="5" Name="Foot" Style="{StaticResource Small}" VerticalAlignment="Bottom"/>
+      </Grid>
+      <Grid Grid.Row="2" Name="Live" Visibility="Collapsed" Margin="21,0,21,16">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="60"/><RowDefinition Height="38"/><RowDefinition Height="*"/>
+          <RowDefinition Height="121"/><RowDefinition Height="26"/>
+        </Grid.RowDefinitions>
+        <DockPanel VerticalAlignment="Center">
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+            <Button Name="RunningOnly" Content="仅运行中" Margin="0,0,6,0"/>
+            <Button Name="LiveSplit" Content="显示子会话" Margin="0,0,6,0"/>
+            <Button Name="FollowDesktop" Content="恢复跟随" Background="{StaticResource Surface}" ToolTip="取消锁定，优先跟随 Codex 桌面最近打开的本地会话"/>
+          </StackPanel>
+          <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
+            <TextBlock Name="LiveSummary" FontSize="17" FontWeight="SemiBold"/>
+            <TextBlock Name="Following" Style="{StaticResource Caption}" Margin="0,3,0,0"/>
+          </StackPanel>
+        </DockPanel>
+        <Grid Grid.Row="1" Background="{StaticResource Surface}">
+          <Grid Margin="10,0,29,0">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/><ColumnDefinition Width="99"/><ColumnDefinition Width="95"/>
+              <ColumnDefinition Width="95"/><ColumnDefinition Width="84"/><ColumnDefinition Width="91"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="会话 / 项目" Style="{StaticResource Caption}"/>
+            <TextBlock Grid.Column="1" Text="状态" Style="{StaticResource Caption}"/>
+            <TextBlock Grid.Column="2" Text="智能速度 / 计时" Style="{StaticResource Caption}" HorizontalAlignment="Right" ToolTip="按可信度切换生成估算、30 秒吞吐和整轮吞吐。工具与审批状态显示用时。"/>
+            <TextBlock Grid.Column="3" Name="LiveRateHeader" Style="{StaticResource Caption}" HorizontalAlignment="Right" ToolTip="本线程新记入的输出 Token 除以窗口秒数，单位 tok/s"/>
+            <TextBlock Grid.Column="4" Text="上下文" Style="{StaticResource Caption}" HorizontalAlignment="Right"/>
+            <TextBlock Grid.Column="5" Text="最后活动" Style="{StaticResource Caption}" HorizontalAlignment="Right"/>
+          </Grid>
+        </Grid>
+        <ListBox Grid.Row="2" Name="LiveRows" Background="Transparent" BorderThickness="0" Padding="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+            ScrollViewer.VerticalScrollBarVisibility="Visible" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <Grid Height="53" Margin="10,0,12,0" ToolTip="{Binding Tip}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/><ColumnDefinition Width="99"/><ColumnDefinition Width="95"/>
+                  <ColumnDefinition Width="95"/><ColumnDefinition Width="84"/><ColumnDefinition Width="91"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                  <TextBlock Text="{Binding Title}"/>
+                  <TextBlock Text="{Binding Subtitle}" Style="{StaticResource Small}" Margin="0,3,0,0"/>
+                </StackPanel>
+                <TextBlock Grid.Column="1" Text="{Binding State}" Foreground="{Binding Tint}" FontSize="12"/>
+                <TextBlock Grid.Column="2" Text="{Binding Rate}" FontFamily="Segoe UI Semibold" Foreground="{Binding SignalTint}" HorizontalAlignment="Right"/>
+                <TextBlock Grid.Column="3" Text="{Binding Speed}" Foreground="{StaticResource Mint}" HorizontalAlignment="Right"/>
+                <TextBlock Grid.Column="4" Text="{Binding Percentage}" Foreground="{Binding ContextTint}" HorizontalAlignment="Right"/>
+                <TextBlock Grid.Column="5" Text="{Binding Time}" Style="{StaticResource Caption}" HorizontalAlignment="Right"/>
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock Grid.Row="2" Name="LiveEmpty" Foreground="{StaticResource Quiet}" HorizontalAlignment="Center" Text="暂无匹配的会话"/>
+        <Border Grid.Row="3" Background="{StaticResource Surface}" Margin="0,9,0,0" CornerRadius="11" Padding="13,9">
+          <StackPanel VerticalAlignment="Center">
+            <DockPanel>
+              <Button Name="LockThread" DockPanel.Dock="Right" Foreground="{StaticResource Mint}" Background="#1F413C" Padding="10,5" Content="锁定到桌面" ToolTip="在悬浮窗持续显示选中的会话，不随 Codex 页面切换"/>
+              <Button Name="LiveCache" DockPanel.Dock="Right" Foreground="{StaticResource Blue}" Content="压缩与缓存  ›" Margin="0,0,6,0"/>
+              <Button Name="LiveReview" DockPanel.Dock="Right" Foreground="{StaticResource Mint}" Content="任务复盘  ›" Margin="0,0,6,0"/>
+              <TextBlock Name="LiveSelection" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource Mint}" Margin="0,0,10,0"/>
+            </DockPanel>
+            <TextBlock Name="LiveGeneration" FontSize="12" Margin="0,4,0,0"/>
+            <TextBlock Name="LiveContext" FontSize="12" Margin="0,4,0,0"/>
+            <TextBlock Name="LiveNote" Style="{StaticResource Small}" Margin="0,4,0,0"/>
+          </StackPanel>
+        </Border>
+        <TextBlock Grid.Row="4" Name="LiveFoot" Style="{StaticResource Small}" VerticalAlignment="Bottom"/>
+      </Grid>
+      <Grid Grid.Row="2" Name="Forecast" Visibility="Collapsed" Margin="23,15,23,16">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <StackPanel Margin="0,0,0,13">
+          <TextBlock Text="额度消耗预测" FontSize="18" FontWeight="SemiBold"/>
+          <TextBlock Name="ForecastSource" Style="{StaticResource Caption}" Margin="0,5,0,0"/>
+        </StackPanel>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel>
+            <StackPanel Name="ForecastWindows"/>
+            <TextBlock Text="如何理解预测" FontWeight="SemiBold" FontSize="13" Margin="1,6,0,6"/>
+            <TextBlock Style="{StaticResource Caption}" TextWrapping="Wrap" LineHeight="20"
+              Text="消耗倍速 = 已用比例 ÷ 周期已过比例。1× 表示恰好用到重置。建议预算会随剩余额度更新，时段预算从首次可确认的读数算起，超出 0.5 个百分点触发提醒。&#x0a;正常情景的首小时参考近 30、60、120 分钟的可用速率和长期均速，取中位数。之后按历史与本周期均速推算。保守情景延续高强度消耗，轻度情景只计周一至周五 09–12 和 14–19 时。取整、负载变化或服务端调整都会改变结果。"/>
+          </StackPanel>
+        </ScrollViewer>
+        <Border Grid.Row="2" Background="{StaticResource Surface}" CornerRadius="10" Padding="13,9" Margin="0,10,0,0">
+          <DockPanel>
+            <Button Name="ToggleBand" DockPanel.Dock="Right" Content="常驻任务栏" Padding="12,6" Margin="10,0,0,0" VerticalAlignment="Center"/>
+            <StackPanel>
+              <TextBlock Name="BandPosition" Text="任务栏状态" FontSize="12"/>
+              <TextBlock Name="BandMetrics" Style="{StaticResource Small}" Margin="0,4,0,0"/>
+            </StackPanel>
+          </DockPanel>
+        </Border>
+      </Grid>
+      <Grid Grid.Row="2" Name="Cache" Visibility="Collapsed" Margin="21,0,21,16">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="62*" MinHeight="56" MaxHeight="62"/>
+          <RowDefinition Height="78*" MinHeight="64" MaxHeight="78"/>
+          <RowDefinition Height="97*" MinHeight="74" MaxHeight="97"/>
+          <RowDefinition Height="37*" MinHeight="30" MaxHeight="37"/>
+          <RowDefinition Height="154*" MinHeight="60"/>
+          <RowDefinition Height="90"/><RowDefinition Height="26"/>
+        </Grid.RowDefinitions>
+        <DockPanel VerticalAlignment="Center">
+          <Button Name="FollowCache" DockPanel.Dock="Right" Content="回到当前会话" VerticalAlignment="Center" Background="{StaticResource Surface}" Margin="10,0,0,0"/>
+          <Button Name="AllComp" DockPanel.Dock="Right" Content="全部压缩" VerticalAlignment="Center" Margin="10,0,0,0" ToolTip="浏览本机所有线程的压缩记录，双击一条记录可查看对应会话"/>
+          <StackPanel>
+            <TextBlock Name="CacheTitle" FontSize="16" FontWeight="SemiBold"/>
+            <TextBlock Name="CacheSource" Style="{StaticResource Caption}" Margin="0,3,0,0"/>
+          </StackPanel>
+        </DockPanel>
+        <Border Grid.Row="1" Background="{StaticResource Surface}" CornerRadius="11" Padding="14,8">
+          <UniformGrid Name="CacheKpis" Columns="5"/>
+        </Border>
+        <Grid Grid.Row="2">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="325"/></Grid.ColumnDefinitions>
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Name="CacheBreakdown" FontWeight="SemiBold" Foreground="{StaticResource Ink}"/>
+            <TextBlock Name="CacheNumbers" Style="{StaticResource Caption}" Margin="0,5,0,6"/>
+            <Border Height="7" Background="#364455" CornerRadius="4" Margin="0,0,23,0">
+              <Grid Name="CacheBar"><Grid.ColumnDefinitions><ColumnDefinition Width="0*"/><ColumnDefinition Width="100*"/></Grid.ColumnDefinitions>
+                <Border Background="{StaticResource Mint}" CornerRadius="4"/>
+              </Grid>
+            </Border>
+          </StackPanel>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center">
+            <TextBlock Name="TrailLabel" Style="{StaticResource Caption}"/>
+            <UniformGrid Name="CacheTrail" Rows="1" Height="42" Margin="0,6,0,0"/>
+          </StackPanel>
+        </Grid>
+        <Border Grid.Row="3" Background="{StaticResource Surface}" CornerRadius="7">
+          <Grid Margin="10,0,29,0">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/><ColumnDefinition Width="91"/><ColumnDefinition Width="92"/><ColumnDefinition Width="108"/>
+              <ColumnDefinition Width="82"/><ColumnDefinition Width="100"/><ColumnDefinition Width="100"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Name="CompressionCount" Style="{StaticResource Caption}"/>
+            <TextBlock Grid.Column="1" Text="压缩前" Style="{StaticResource Caption}" HorizontalAlignment="Right"/>
+            <TextBlock Grid.Column="2" Text="压缩后" Style="{StaticResource Caption}" HorizontalAlignment="Right"/>
+            <TextBlock Grid.Column="3" Text="释放 Token" Style="{StaticResource Caption}" HorizontalAlignment="Right"/>
+            <TextBlock Grid.Column="4" Text="降幅" Style="{StaticResource Caption}" HorizontalAlignment="Right"/>
+            <TextBlock Grid.Column="5" Text="压缩前命中率" Style="{StaticResource Caption}" HorizontalAlignment="Right"/>
+            <TextBlock Grid.Column="6" Text="压缩后命中率" Style="{StaticResource Caption}" HorizontalAlignment="Right"/>
+          </Grid>
+        </Border>
+        <ListBox Grid.Row="4" Name="CompressionList" Background="Transparent" BorderThickness="0" Padding="0"
+                 ScrollViewer.VerticalScrollBarVisibility="Visible" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <Grid Height="40" Margin="10,0,12,0" ToolTip="{Binding Tip}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/><ColumnDefinition Width="91"/><ColumnDefinition Width="92"/><ColumnDefinition Width="108"/>
+                  <ColumnDefinition Width="82"/><ColumnDefinition Width="100"/><ColumnDefinition Width="100"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                  <TextBlock Text="{Binding Stamp}" FontSize="12"/>
+                  <TextBlock Text="{Binding Owner}" Style="{StaticResource Small}" Visibility="{Binding OwnerVisible}"/>
+                </StackPanel>
+                <TextBlock Grid.Column="1" Text="{Binding Prior}" HorizontalAlignment="Right"/>
+                <TextBlock Grid.Column="2" Text="{Binding Next}" HorizontalAlignment="Right"/>
+                <TextBlock Grid.Column="3" Text="{Binding Released}" HorizontalAlignment="Right" Foreground="{StaticResource Mint}"/>
+                <TextBlock Grid.Column="4" Text="{Binding Reduction}" HorizontalAlignment="Right" Foreground="{StaticResource Mint}"/>
+                <TextBlock Grid.Column="5" Text="{Binding Earlier}" HorizontalAlignment="Right"/>
+                <TextBlock Grid.Column="6" Text="{Binding Later}" HorizontalAlignment="Right" Foreground="{StaticResource Blue}"/>
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock Grid.Row="4" Name="CacheEmpty" Foreground="{StaticResource Quiet}" HorizontalAlignment="Center" Text="此线程尚未记录上下文压缩"/>
+        <Border Grid.Row="5" Background="{StaticResource Surface}" CornerRadius="10" Padding="13,9" Margin="0,8,0,0">
+          <StackPanel VerticalAlignment="Center">
+            <DockPanel>
+              <Button Name="OpenComp" DockPanel.Dock="Right" Foreground="{StaticResource Blue}" Padding="6,1" FontSize="11" Content="查看此会话  ›"/>
+              <Button Name="RecoveryLink" DockPanel.Dock="Right" Foreground="{StaticResource Mint}" Padding="6,1" FontSize="11" Content="缓存恢复  ›"/>
+              <TextBlock Name="CompTitle" Foreground="{StaticResource Mint}" FontWeight="SemiBold"/>
+            </DockPanel>
+            <TextBlock Name="CompDetail" FontSize="12" Margin="0,4,0,0"/>
+            <TextBlock Name="CompNote" Style="{StaticResource Small}" Margin="0,4,0,0"/>
+          </StackPanel>
+        </Border>
+        <TextBlock Grid.Row="6" Style="{StaticResource Small}" VerticalAlignment="Bottom" Text="缓存命中率 = 缓存输入 ÷ 全部输入  ·  比较压缩前后各最多 5 次普通请求  ·  上下文按快照计算，缺失显示 —"/>
+      </Grid>
+      <Grid Grid.Row="2" Name="Review" Visibility="Collapsed" Margin="21,0,21,15">
+        <Grid.RowDefinitions><RowDefinition Height="57"/><RowDefinition/></Grid.RowDefinitions>
+        <DockPanel VerticalAlignment="Center">
+          <Border DockPanel.Dock="Right" Background="{StaticResource Surface}" CornerRadius="9" Padding="3" Margin="10,0,0,0">
+            <StackPanel Orientation="Horizontal">
+              <Button Name="TimePage" Content="每轮耗时"/>
+              <Button Name="GrowthPage" Content="上下文与恢复"/>
+              <Button Name="ModelPage" Content="模型对比"/>
+            </StackPanel>
+          </Border>
+          <Button Name="FollowReview" Content="回到当前会话" DockPanel.Dock="Right" Foreground="{StaticResource Blue}" Padding="8,5"/>
+          <TextBlock Name="ReviewTitle" FontSize="14" FontWeight="SemiBold"/>
+        </DockPanel>
+        <Grid Name="TimePane" Grid.Row="1">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="184"/><ColumnDefinition/></Grid.ColumnDefinitions>
+          <Border CornerRadius="11" Background="#171F29" Padding="6,4">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Top" Name="TurnCount" Margin="9,8,0,7" Style="{StaticResource Caption}"/>
+              <ListBox Name="TurnList" Style="{StaticResource PlainList}">
+                <ListBox.ItemTemplate>
+                  <DataTemplate>
+                    <StackPanel Margin="9,8,4,8" ToolTip="{Binding Hint}">
+                      <TextBlock FontSize="12" Text="{Binding Heading}"/>
+                      <TextBlock Margin="0,3,0,0" FontSize="11" Foreground="{Binding Color}" Text="{Binding Detail}"/>
+                    </StackPanel>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </DockPanel>
+          </Border>
+          <Grid Name="TimeBody" Grid.Column="1" Margin="16,0,0,0">
+            <Grid.RowDefinitions>
+              <RowDefinition Height="26"/><RowDefinition Height="72"/><RowDefinition Height="99"/>
+              <RowDefinition Height="39"/><RowDefinition/><RowDefinition Height="25"/>
+            </Grid.RowDefinitions>
+            <TextBlock Name="TurnHeading" FontSize="12" VerticalAlignment="Top" Foreground="{StaticResource Quiet}"/>
+            <Border Grid.Row="1" CornerRadius="11" Background="{StaticResource Surface}" Padding="13,5">
+              <UniformGrid Name="TimeMetrics" Columns="4"/>
+            </Border>
+            <Grid Grid.Row="2">
+              <Grid.RowDefinitions><RowDefinition Height="57"/><RowDefinition Height="16"/><RowDefinition/></Grid.RowDefinitions>
+              <UniformGrid Name="TimeLegend" Columns="4"/>
+              <Canvas Grid.Row="1" Name="TimePlot" Background="#344254" ClipToBounds="True" Cursor="Cross"/>
+              <DockPanel Grid.Row="2">
+                <TextBlock Name="EndTime" DockPanel.Dock="Right" Style="{StaticResource Small}"/>
+                <TextBlock Name="StartTime" DockPanel.Dock="Left" Style="{StaticResource Small}"/>
+                <TextBlock Name="SliceInfo" TextAlignment="Center" Style="{StaticResource Small}"/>
+              </DockPanel>
+            </Grid>
+            <DockPanel Grid.Row="3" VerticalAlignment="Center">
+              <Button Name="TopTools" DockPanel.Dock="Left" Content="慢调用 Top 10"/>
+              <Button Name="Timeline" DockPanel.Dock="Left" Content="完整时间线" Margin="4,0,0,0"/>
+              <TextBlock Name="ToolCount" TextAlignment="Right" Style="{StaticResource Small}"/>
+            </DockPanel>
+            <ListBox Name="PhaseList" Grid.Row="4" Style="{StaticResource PlainList}">
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <Grid Margin="6,6" ToolTip="{Binding Hint}">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="40"/><ColumnDefinition Width="94"/><ColumnDefinition Width="*"/>
+                      <ColumnDefinition Width="106"/><ColumnDefinition Width="82"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding Position}" Style="{StaticResource Small}"/>
+                    <TextBlock Grid.Column="1" Text="{Binding Start}" Style="{StaticResource Caption}"/>
+                    <TextBlock Grid.Column="2" Text="{Binding Name}" FontSize="12" Foreground="{Binding Color}"/>
+                    <Grid Grid.Column="3" Margin="5,0" Background="#25303C" Height="5">
+                      <Border Background="{Binding Color}" Width="{Binding Width}" HorizontalAlignment="Left" CornerRadius="2"/>
+                    </Grid>
+                    <TextBlock Grid.Column="4" Text="{Binding Duration}" TextAlignment="Right" FontSize="12"/>
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock Grid.Row="4" Name="PhaseEmpty" Style="{StaticResource Caption}" HorizontalAlignment="Center" Text="这一轮尚无已返回的工具调用"/>
+            <TextBlock Name="TimeNote" Grid.Row="5" Style="{StaticResource Small}" VerticalAlignment="Bottom"/>
+          </Grid>
+          <TextBlock Grid.Column="1" Name="TurnEmpty" Text="没有带明确开始时间的任务" HorizontalAlignment="Center" Style="{StaticResource Caption}"/>
+        </Grid>
+        <Grid Name="GrowthPane" Grid.Row="1" Visibility="Collapsed">
+          <Grid.RowDefinitions>
+            <RowDefinition Height="76"/><RowDefinition Height="37"/><RowDefinition Height="1.1*"/>
+            <RowDefinition Height="27"/><RowDefinition Height="32"/><RowDefinition Height="*"/><RowDefinition Height="91"/>
+          </Grid.RowDefinitions>
+          <Border CornerRadius="11" Background="{StaticResource Surface}" Padding="14,4">
+            <UniformGrid Name="GrowthMetrics" Columns="4"/>
+          </Border>
+          <DockPanel Grid.Row="1" VerticalAlignment="Center">
+            <Button Name="ZoomGrowth" Content="近 60 次" DockPanel.Dock="Right" Foreground="{StaticResource Blue}" Padding="9,4"/>
+            <TextBlock Name="GrowthCaption" Style="{StaticResource Caption}"/>
+          </DockPanel>
+          <Grid Grid.Row="2" Margin="0,2,0,2">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <TextBlock Text="100%" VerticalAlignment="Top" Style="{StaticResource Small}"/>
+            <TextBlock Text="50%" Style="{StaticResource Small}"/>
+            <TextBlock Text="0%" VerticalAlignment="Bottom" Style="{StaticResource Small}"/>
+            <Canvas Grid.Column="1" Name="GrowthPlot" Background="#17202A" ClipToBounds="True" Cursor="Cross"/>
+            <TextBlock Grid.Column="1" Name="GrowthEmpty" Text="等待可用的上下文记录" HorizontalAlignment="Center" Style="{StaticResource Caption}"/>
+          </Grid>
+          <DockPanel Grid.Row="3">
+            <TextBlock Name="TargetLine" DockPanel.Dock="Right" Foreground="{StaticResource Amber}" FontSize="11"/>
+            <TextBlock Name="PointInfo" Style="{StaticResource Small}"/>
+          </DockPanel>
+          <DockPanel Grid.Row="4">
+            <TextBlock Text="缓存恢复" FontWeight="SemiBold"/>
+            <TextBlock Name="RestoreCount" Margin="11,0" Style="{StaticResource Caption}"/>
+            <TextBlock TextAlignment="Right" Text="首次回到 90% 计为恢复  ·  点击记录查看详情" Style="{StaticResource Small}"/>
+          </DockPanel>
+          <ListBox Name="RestoreList" Grid.Row="5" Style="{StaticResource PlainList}">
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <Grid Margin="8,7" ToolTip="{Binding Hint}">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="135"/><ColumnDefinition Width="100"/><ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="124"/><ColumnDefinition Width="95"/>
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{Binding Stamp}" Style="{StaticResource Caption}"/>
+                  <TextBlock Grid.Column="1" Text="{Binding Cause}" Foreground="{Binding Color}" FontSize="12"/>
+                  <TextBlock Grid.Column="2" Text="{Binding Rates}" FontSize="12"/>
+                  <TextBlock Grid.Column="3" Text="{Binding Status}" FontSize="12" TextAlignment="Right"/>
+                  <TextBlock Grid.Column="4" Text="{Binding Elapsed}" Foreground="{StaticResource Mint}" FontSize="12" TextAlignment="Right"/>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <TextBlock Grid.Row="5" Name="RestoreEmpty" Text="尚未检测到压缩或缓存突降" HorizontalAlignment="Center" Style="{StaticResource Caption}"/>
+          <Border Grid.Row="6" Background="{StaticResource Surface}" CornerRadius="10" Padding="13,6" Margin="0,8,0,0">
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Name="RecoveryTitle" FontWeight="SemiBold" Foreground="{StaticResource Mint}"/>
+              <TextBlock Name="RecoveryChanges" FontSize="12" Margin="0,5,0,0"/>
+              <TextBlock Name="RecoveryNote" Style="{StaticResource Small}" Margin="0,5,0,0"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+        <Grid Grid.Row="1" Name="ModelPane" Visibility="Collapsed">
+          <Grid.RowDefinitions><RowDefinition Height="76"/><RowDefinition Height="40"/><RowDefinition/><RowDefinition Height="43"/></Grid.RowDefinitions>
+          <Border Background="{StaticResource Surface}" CornerRadius="10" Padding="14,8">
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Name="ModelCaption" Foreground="{StaticResource Mint}" FontWeight="SemiBold"/>
+              <TextBlock Style="{StaticResource Caption}" Margin="0,5,0,0" Text="只统计本机已完成且有明确起止的主会话轮次。任务长度和缓存状况不同，请结合样本量比较。"/>
+            </StackPanel>
+          </Border>
+          <Grid Grid.Row="1" Margin="9,0,18,0">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition/><ColumnDefinition Width="87"/><ColumnDefinition Width="62"/>
+              <ColumnDefinition Width="104"/><ColumnDefinition Width="102"/><ColumnDefinition Width="111"/><ColumnDefinition Width="108"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="模型" Style="{StaticResource Caption}"/>
+            <TextBlock Grid.Column="1" Text="推理等级" Style="{StaticResource Caption}"/>
+            <TextBlock Grid.Column="2" Text="轮数" Style="{StaticResource Caption}" TextAlignment="Right"/>
+            <TextBlock Grid.Column="3" Text="首 Token 中位" Style="{StaticResource Caption}" TextAlignment="Right"/>
+            <TextBlock Grid.Column="4" Text="耗时中位" Style="{StaticResource Caption}" TextAlignment="Right"/>
+            <TextBlock Grid.Column="5" Text="生成估算 t/s" Style="{StaticResource Caption}" TextAlignment="Right"/>
+            <TextBlock Grid.Column="6" Text="总吞吐 t/s" Style="{StaticResource Caption}" TextAlignment="Right"/>
+          </Grid>
+          <ListBox Name="ModelList" Grid.Row="2" Style="{StaticResource PlainList}">
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <Grid Margin="9,9,9,9" ToolTip="{Binding Hint}">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition/><ColumnDefinition Width="87"/><ColumnDefinition Width="62"/>
+                    <ColumnDefinition Width="104"/><ColumnDefinition Width="102"/><ColumnDefinition Width="111"/><ColumnDefinition Width="108"/>
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Text="{Binding Model}" FontSize="12" Foreground="{Binding Color}"/>
+                  <TextBlock Grid.Column="1" Text="{Binding Effort}" FontSize="12" Foreground="{StaticResource Blue}"/>
+                  <TextBlock Grid.Column="2" Text="{Binding N}" TextAlignment="Right"/>
+                  <TextBlock Grid.Column="3" Text="{Binding First}" TextAlignment="Right"/>
+                  <TextBlock Grid.Column="4" Text="{Binding Total}" TextAlignment="Right"/>
+                  <TextBlock Grid.Column="5" Text="{Binding Rate}" TextAlignment="Right" Foreground="{StaticResource Mint}"/>
+                  <TextBlock Grid.Column="6" Text="{Binding Throughput}" TextAlignment="Right"/>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <TextBlock Name="ModelEmpty" Grid.Row="2" Text="尚无可对比的完整轮次" HorizontalAlignment="Center" Style="{StaticResource Caption}"/>
+          <StackPanel Grid.Row="3" VerticalAlignment="Bottom">
+            <TextBlock Style="{StaticResource Small}" Text="首 Token 取完成事件上报值，生成估算使用与输出配对的计时。总吞吐包含等待、工具和压缩，更接近实际体验。"/>
+            <TextBlock Style="{StaticResource Small}" Margin="0,4,0,0" Text="各组按总 Token 与总时间加权计算速度。日志计时过短可能高估生成速度，悬停查看各项样本量。"/>
+          </StackPanel>
+        </Grid>
+      </Grid>
+      <Grid Grid.Row="2" Name="Alerts" Visibility="Collapsed" Margin="21,0,21,16">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="62"/><RowDefinition Height="77"/><RowDefinition Height="42"/><RowDefinition/><RowDefinition Height="75"/>
+        </Grid.RowDefinitions>
+        <DockPanel VerticalAlignment="Center">
+          <Button Name="TryNotice" DockPanel.Dock="Right" Content="测试通知" Background="{StaticResource Surface}" Margin="8,0,0,0"/>
+          <Button Name="MuteNotice" DockPanel.Dock="Right" Content="静音" Margin="8,0,0,0"/>
+          <Button Name="BackgroundNotice" DockPanel.Dock="Right" Content="只提醒后台" ToolTip="结合桌面应用前台状态与保存的会话路由判断。无法识别路由时，前台只记入列表。"/>
+          <TextBlock Text="通知中心" FontSize="16" FontWeight="SemiBold"/>
+        </DockPanel>
+        <Border Grid.Row="1" CornerRadius="11" Background="{StaticResource Surface}" Padding="15,8">
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Name="NoticeState" Foreground="{StaticResource Mint}" FontWeight="SemiBold"/>
+            <TextBlock Name="NoticeHint" Style="{StaticResource Caption}" Margin="0,6,0,0" Text="只提醒主会话。临近的多条消息会合并，系统横幅不显示会话标题和正文。"/>
+          </StackPanel>
+        </Border>
+        <DockPanel Grid.Row="2" VerticalAlignment="Center">
+          <Button Name="ReadAll" Content="全部已读" DockPanel.Dock="Right" Foreground="{StaticResource Blue}"/>
+          <TextBlock Name="NoticeCount" Style="{StaticResource Caption}"/>
+        </DockPanel>
+        <ListBox Name="NoticeList" Grid.Row="3" Style="{StaticResource PlainList}">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <Grid Margin="10,9" ToolTip="{Binding Hint}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="104"/><ColumnDefinition Width="*"/><ColumnDefinition Width="104"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding Kind}" FontWeight="SemiBold" Foreground="{Binding Color}"/>
+                <StackPanel Grid.Column="1">
+                  <TextBlock Text="{Binding Title}"/>
+                  <TextBlock Text="{Binding Description}" Style="{StaticResource Small}" Margin="0,4,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                  <TextBlock Text="{Binding Time}" TextAlignment="Right" Style="{StaticResource Caption}"/>
+                  <TextBlock Text="{Binding Status}" TextAlignment="Right" Style="{StaticResource Small}" Margin="0,4,0,0"/>
+                </StackPanel>
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <StackPanel Grid.Row="3" Name="NoticeEmpty" VerticalAlignment="Center">
+          <TextBlock Text="还没有新通知" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+          <TextBlock Margin="0,10,0,0" Text="完成、失败、中断、需要答复、明确等待确认和压缩预警会出现在这里。" Style="{StaticResource Caption}" HorizontalAlignment="Center"/>
+          <TextBlock Margin="0,5,0,0" Text="系统勿扰可能隐藏横幅，列表仍会保留记录。" Style="{StaticResource Caption}" HorizontalAlignment="Center"/>
+        </StackPanel>
+        <StackPanel Grid.Row="4" VerticalAlignment="Bottom">
+          <DockPanel>
+            <Button DockPanel.Dock="Right" Name="OpenThread" Background="#1F413C" Foreground="{StaticResource Mint}" Content="在 Codex 打开" Margin="7,0,0,0"/>
+            <Button DockPanel.Dock="Right" Name="ReviewNotice" Foreground="{StaticResource Blue}" Content="查看复盘"/>
+            <Button DockPanel.Dock="Right" Name="ReadNotice" Content="标为已读"/>
+            <TextBlock Name="NoticeTarget" FontSize="12" Foreground="{StaticResource Quiet}"/>
+          </DockPanel>
+          <TextBlock Style="{StaticResource Small}" Margin="0,10,0,0" Text="仅保留本次运行最近 100 条记录。静音或前台过滤的消息仍可在此查看。双击通知可打开对应会话。"/>
+        </StackPanel>
+      </Grid>
+      <Grid Grid.Row="2" Name="Projects" Visibility="Collapsed" Margin="21,0,21,13">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="58"/><RowDefinition Height="68"/><RowDefinition/><RowDefinition Height="26"/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <Border Background="{StaticResource Surface}" Padding="3" CornerRadius="9">
+            <StackPanel Orientation="Horizontal">
+              <Button Name="Pday" Content="按日"/><Button Name="Pweek" Content="按周"/>
+              <Button Name="Pmonth" Content="按月"/><Button Name="Pall" Content="全部"/>
+            </StackPanel>
+          </Border>
+          <StackPanel Name="ProjectPaging" Orientation="Horizontal" Margin="10,0,0,0">
+            <Button Name="PPrev" Style="{StaticResource Icon}" Content="&#xE76B;" FontSize="11" ToolTip="前一时段"/>
+            <TextBlock Name="PDate" TextAlignment="Center" Width="134"/>
+            <Button Name="PNext" Style="{StaticResource Icon}" Content="&#xE76C;" FontSize="11" ToolTip="后一时段"/>
+            <Button Name="PReset" Content="回到当前"/>
+          </StackPanel>
+        </StackPanel>
+        <Button Name="PCurrent" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{StaticResource Blue}" Content="定位当前项目  ›"/>
+        <Border Grid.Row="1" Background="{StaticResource Surface}" Padding="15,6" CornerRadius="11">
+          <UniformGrid Name="ProjectKpis" Columns="5"/>
+        </Border>
+        <Grid Grid.Row="2" Margin="0,13,0,0">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="460"/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+          <Grid>
+            <Grid.RowDefinitions><RowDefinition Height="32"/><RowDefinition/></Grid.RowDefinitions>
+            <StackPanel Orientation="Horizontal" Margin="3,0,0,0">
+              <TextBlock Text="项目  /  占比" Style="{StaticResource Caption}" Width="152"/>
+              <Button Name="RankTotal" Content="Token ↓" Width="82" Padding="0,4"/>
+              <Button Name="RankNew" Content="非缓存输入" Width="87" Padding="0,4"/>
+              <Button Name="RankTime" Content="活跃时长" Width="79" Padding="0,4"/>
+              <Button Name="RankCount" Content="会话" Width="46" Padding="0,4"/>
+            </StackPanel>
+            <ListBox Grid.Row="1" Name="ProjectRows" Style="{StaticResource PlainList}">
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <StackPanel Orientation="Horizontal" Margin="3,0,0,0" Height="51" ToolTip="{Binding Tip}">
+                    <StackPanel Width="152" VerticalAlignment="Center">
+                      <TextBlock Text="{Binding Title}" Margin="0,0,4,4"/>
+                      <StackPanel Orientation="Horizontal">
+                        <Grid Width="94" Height="5">
+                          <Border Background="#2C3B49" CornerRadius="3"/>
+                          <Border Width="{Binding Bar}" Background="{StaticResource Mint}" CornerRadius="3" HorizontalAlignment="Left"/>
+                        </Grid>
+                        <TextBlock Text="{Binding Share}" Margin="6,0,0,0" Style="{StaticResource Small}"/>
+                      </StackPanel>
+                    </StackPanel>
+                    <TextBlock Text="{Binding Amount}" Width="82" TextAlignment="Center" FontFamily="Segoe UI Semibold" Foreground="{StaticResource Mint}"/>
+                    <TextBlock Text="{Binding NewInput}" Width="87" TextAlignment="Center" Foreground="{StaticResource Blue}"/>
+                    <TextBlock Text="{Binding Time}" Width="79" TextAlignment="Center" Style="{StaticResource Caption}"/>
+                    <TextBlock Text="{Binding Sessions}" Width="46" TextAlignment="Center"/>
+                  </StackPanel>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock Name="ProjectEmpty" Grid.Row="1" HorizontalAlignment="Center" Style="{StaticResource Caption}"/>
+          </Grid>
+          <Border Grid.Column="2" Background="{StaticResource Surface}" CornerRadius="11" Padding="13,10,13,8">
+            <Grid Name="ProjectSide">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="29"/><RowDefinition Height="24"/><RowDefinition Height="24"/>
+                <RowDefinition Height="48"/><RowDefinition Height="25"/><RowDefinition Height="32"/>
+                <RowDefinition/><RowDefinition Height="30"/>
+              </Grid.RowDefinitions>
+              <DockPanel>
+                <Button Name="PToCalendar" DockPanel.Dock="Right" Content="项目日历  ›" Foreground="{StaticResource Mint}" Padding="5,3"/>
+                <TextBlock Name="PTitle" FontWeight="SemiBold" FontSize="15"/>
+              </DockPanel>
+              <TextBlock Grid.Row="1" Name="PMeta" Style="{StaticResource Caption}"/>
+              <TextBlock Grid.Row="2" Name="PTrend" Style="{StaticResource Small}"/>
+              <UniformGrid Grid.Row="3" Name="ProjectChart" Columns="14" Margin="0,4"/>
+              <TextBlock Grid.Row="4" Name="PChildren" Style="{StaticResource Caption}" Foreground="{StaticResource Blue}"/>
+              <DockPanel Grid.Row="5">
+                <Button Name="PSplit" DockPanel.Dock="Right" Content="拆分子会话" Padding="6,3"/>
+                <TextBlock Name="PSessionCount" FontWeight="SemiBold"/>
+              </DockPanel>
+              <ListBox Grid.Row="6" Name="ProjectSessions" Style="{StaticResource PlainList}">
+                <ListBox.ItemTemplate>
+                  <DataTemplate>
+                    <StackPanel Margin="3,5,4,5" ToolTip="{Binding Hint}">
+                      <DockPanel>
+                        <TextBlock Text="{Binding Amount}" DockPanel.Dock="Right" Foreground="{StaticResource Mint}" Margin="5,0,0,0" FontFamily="Segoe UI Semibold"/>
+                        <TextBlock Text="{Binding Title}"/>
+                      </DockPanel>
+                      <TextBlock Text="{Binding Detail}" Margin="0,2,0,0" Style="{StaticResource Small}"/>
+                    </StackPanel>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+              <DockPanel Grid.Row="7">
+                <Button Name="PReview" DockPanel.Dock="Right" Content="任务复盘  ›" Foreground="{StaticResource Blue}" Padding="5,3"/>
+                <TextBlock Name="PSummary" Style="{StaticResource Small}"/>
+              </DockPanel>
+            </Grid>
+          </Border>
+        </Grid>
+        <TextBlock Grid.Row="3" Name="ProjectFoot" VerticalAlignment="Bottom" Style="{StaticResource Small}"/>
+      </Grid>
+      <Grid Grid.Row="2" Name="Calendar" Visibility="Collapsed" Margin="21,0,21,13">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="58"/><RowDefinition Height="68"/><RowDefinition/><RowDefinition Height="26"/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <Button Name="CPrev" Style="{StaticResource Icon}" Content="&#xE76B;" FontSize="11" ToolTip="上个月"/>
+          <Button Name="CMonthPick" Width="119" Padding="3,4" ToolTip="跳到有用量记录的月份">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Name="CMonth" FontSize="15" FontWeight="SemiBold"/>
+              <TextBlock Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" Foreground="{StaticResource Quiet}" FontSize="10" Margin="7,0,0,0"/>
+            </StackPanel>
+          </Button>
+          <Button Name="CNext" Style="{StaticResource Icon}" Content="&#xE76C;" FontSize="11" ToolTip="下个月"/>
+          <Button Name="CToday" Content="今天" Margin="3,0,8,0"/>
+          <Button Name="CFilter" Width="197" Background="{StaticResource Surface}" Padding="9,6">
+            <DockPanel Width="172">
+              <TextBlock DockPanel.Dock="Right" Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" Foreground="{StaticResource Quiet}" FontSize="10" Margin="7,0,0,0"/>
+              <TextBlock Name="CScope" FontSize="12"/>
+            </DockPanel>
+          </Button>
+          <Popup Name="CMenu" Placement="Bottom" StaysOpen="False" AllowsTransparency="True">
+            <Border Width="247" Padding="7" Margin="0,3,0,0" BorderThickness="1" BorderBrush="#405164" Background="{StaticResource Surface}" CornerRadius="10">
+              <ListBox Name="COptions" Style="{StaticResource PlainList}" MaxHeight="270">
+                <ListBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Title}" FontSize="12" ToolTip="{Binding Title}" Margin="8,6"/></DataTemplate></ListBox.ItemTemplate>
+              </ListBox>
+            </Border>
+          </Popup>
+        </StackPanel>
+        <Border HorizontalAlignment="Right" Background="{StaticResource Surface}" Padding="3" CornerRadius="9" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal">
+            <Button Name="Ctotal" Content="总 Token"/><Button Name="Cuncached" Content="非缓存输入"/>
+            <Button Name="Coutput" Content="输出"/><Button Name="Crequests" Content="请求数"/>
+          </StackPanel>
+        </Border>
+        <Border Grid.Row="1" Background="{StaticResource Surface}" Padding="15,6" CornerRadius="11">
+          <UniformGrid Name="CalendarKpis" Columns="5"/>
+        </Border>
+        <Grid Grid.Row="2" Margin="0,13,0,0">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="502"/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+          <Grid>
+            <Grid.RowDefinitions><RowDefinition Height="28"/><RowDefinition/><RowDefinition Height="31"/></Grid.RowDefinitions>
+            <UniformGrid Columns="7">
+              <TextBlock HorizontalAlignment="Center" Text="一" Style="{StaticResource Caption}"/>
+              <TextBlock HorizontalAlignment="Center" Text="二" Style="{StaticResource Caption}"/>
+              <TextBlock HorizontalAlignment="Center" Text="三" Style="{StaticResource Caption}"/>
+              <TextBlock HorizontalAlignment="Center" Text="四" Style="{StaticResource Caption}"/>
+              <TextBlock HorizontalAlignment="Center" Text="五" Style="{StaticResource Caption}"/>
+              <TextBlock HorizontalAlignment="Center" Text="六" Style="{StaticResource Small}"/>
+              <TextBlock HorizontalAlignment="Center" Text="日" Style="{StaticResource Small}"/>
+            </UniformGrid>
+            <UniformGrid Grid.Row="1" Name="Heatmap" Columns="7" Rows="6"/>
+            <StackPanel Name="CLegend" Grid.Row="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="3,0,0,0"/>
+            <Button Name="CPeak" Grid.Row="2" Content="定位峰值日  ›" Foreground="{StaticResource Blue}" HorizontalAlignment="Right"/>
+          </Grid>
+          <Border Grid.Column="2" Background="{StaticResource Surface}" CornerRadius="11" Padding="14,12,14,10">
+            <Grid Name="CalendarSide">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="26"/><RowDefinition Height="38"/><RowDefinition Height="24"/>
+                <RowDefinition Height="24"/><RowDefinition Height="34"/><RowDefinition/><RowDefinition Height="32"/>
+              </Grid.RowDefinitions>
+              <TextBlock Name="CSelected" FontSize="15" FontWeight="SemiBold"/>
+              <TextBlock Grid.Row="1" Name="CAmount" Foreground="{StaticResource Mint}" Style="{StaticResource Figure}" FontSize="22"/>
+              <TextBlock Grid.Row="2" Name="CDetail" Style="{StaticResource Caption}"/>
+              <TextBlock Grid.Row="3" Name="CDetail2" Style="{StaticResource Caption}"/>
+              <TextBlock Grid.Row="4" Name="CRanking" FontWeight="SemiBold"/>
+              <ListBox Grid.Row="5" Name="CDaily" Style="{StaticResource PlainList}">
+                <ListBox.ItemTemplate>
+                  <DataTemplate>
+                    <StackPanel Margin="3,5,3,5" ToolTip="{Binding Hint}">
+                      <DockPanel>
+                        <TextBlock Text="{Binding Amount}" DockPanel.Dock="Right" Margin="4,0,0,0" Foreground="{StaticResource Mint}" FontFamily="Segoe UI Semibold"/>
+                        <TextBlock Text="{Binding Title}" FontSize="12"/>
+                      </DockPanel>
+                      <TextBlock Text="{Binding Detail}" Style="{StaticResource Small}" Margin="0,2,0,0"/>
+                    </StackPanel>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+              <TextBlock Grid.Row="5" Name="CEmpty" Style="{StaticResource Caption}" Text="当日没有本机用量记录" HorizontalAlignment="Center"/>
+              <DockPanel Grid.Row="6">
+                <Button Name="CClear" Content="全部项目" DockPanel.Dock="Left" Padding="6,5"/>
+                <Button Name="COpen" Content="查看当日项目  ›" Foreground="{StaticResource Blue}" HorizontalAlignment="Right" Padding="6,5"/>
+              </DockPanel>
+            </Grid>
+          </Border>
+        </Grid>
+        <TextBlock Grid.Row="3" Name="CalendarFoot" VerticalAlignment="Bottom" Style="{StaticResource Small}"/>
+      </Grid>
+      <Grid Grid.Row="2" Name="Attribution" Visibility="Collapsed" Margin="21,4,21,14">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="46"/><RowDefinition Height="65"/><RowDefinition Height="105"/>
+          <RowDefinition Height="42"/><RowDefinition Height="35"/><RowDefinition Height="27"/>
+          <RowDefinition Height="*"/><RowDefinition Height="76"/>
+        </Grid.RowDefinitions>
+        <DockPanel VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+            <Button Name="Flow10" Content="10 分钟" Padding="9,5"/>
+            <Button Name="Flow15" Content="15 分钟" Padding="9,5"/>
+            <Button Name="Flow60" Content="1 小时" Padding="9,5"/>
+            <Button Name="Flow1440" Content="24 小时" Padding="9,5"/>
+            <Button Name="FlowLive" Content="回到实时" Padding="9,5" Margin="10,0,0,0" Background="{StaticResource Surface}"/>
+          </StackPanel>
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Name="FlowHeading" Text="最近 15 分钟" FontWeight="SemiBold" FontSize="16"/>
+            <TextBlock Name="FlowRange" Margin="12,0,0,0" Style="{StaticResource Caption}"/>
+          </StackPanel>
+        </DockPanel>
+        <Border Grid.Row="1" Background="{StaticResource Surface}" CornerRadius="10" Padding="15,6,8,6">
+          <UniformGrid Columns="5">
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="非缓存输入" Style="{StaticResource Caption}"/>
+              <TextBlock Name="FlowFresh" Style="{StaticResource Figure}" Foreground="{StaticResource Mint}" FontSize="21"/>
+            </StackPanel>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="总 Token" Style="{StaticResource Caption}"/>
+              <TextBlock Name="FlowTotal" Style="{StaticResource Figure}" FontSize="21"/>
+            </StackPanel>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="缓存命中率" Style="{StaticResource Caption}"/>
+              <TextBlock Name="FlowHit" Style="{StaticResource Figure}" Foreground="{StaticResource Blue}" FontSize="21"/>
+            </StackPanel>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="子任务占比" Style="{StaticResource Caption}"/>
+              <TextBlock Name="FlowChildren" Style="{StaticResource Figure}" FontSize="21"/>
+            </StackPanel>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="压缩后非缓存差值" Style="{StaticResource Caption}"/>
+              <TextBlock Name="FlowDelta" Style="{StaticResource Figure}" FontSize="21"/>
+            </StackPanel>
+          </UniformGrid>
+        </Border>
+        <Grid Grid.Row="2" Name="FlowChart">
+          <Grid.RowDefinitions><RowDefinition Height="33"/><RowDefinition/></Grid.RowDefinitions>
+          <DockPanel>
+            <Button Name="FlowPeak" DockPanel.Dock="Right" Content="定位峰值  ›" Foreground="{StaticResource Mint}" Padding="8,3" FontSize="12"/>
+            <Button Name="FlowMetric" DockPanel.Dock="Right" Padding="10,3" Content="非缓存输入  ⇄" FontSize="12" Foreground="{StaticResource Blue}" ToolTip="切换图表和列表排序指标"/>
+            <TextBlock Name="FlowChartHint" Style="{StaticResource Caption}"/>
+          </DockPanel>
+          <UniformGrid Grid.Row="1" Name="FlowBins" Columns="12" Rows="1"/>
+        </Grid>
+        <Border Grid.Row="3" Margin="0,4,0,3" CornerRadius="7" Name="FlowBanner" Background="#1A2935" Padding="11,1,5,1">
+          <DockPanel>
+            <Button DockPanel.Dock="Right" Name="FlowNext" FontSize="12" Foreground="{StaticResource Blue}" Padding="6,4" Content="查看异常 ›"/>
+            <TextBlock Name="FlowFlag" Foreground="{StaticResource Amber}" FontWeight="SemiBold" FontSize="12" Margin="0,0,12,0"/>
+            <TextBlock Name="FlowReason" FontSize="12" Foreground="{StaticResource Quiet}"/>
+          </DockPanel>
+        </Border>
+        <DockPanel Grid.Row="4" VerticalAlignment="Center">
+          <Button Name="FlowBack" Content="‹  返回" Padding="7,4" Margin="0,0,7,0" Foreground="{StaticResource Blue}" FontSize="12"/>
+          <Button Name="FlowOpen" DockPanel.Dock="Right" FontSize="12" Content="展开会话  ›" Foreground="{StaticResource Mint}" Padding="9,4" Background="#1F413C"/>
+          <TextBlock Name="FlowPath" FontSize="13" FontWeight="SemiBold" Margin="0,0,8,0"/>
+        </DockPanel>
+        <Grid Grid.Row="5" Margin="10,0,29,0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/><ColumnDefinition Width="84"/><ColumnDefinition Width="90"/>
+            <ColumnDefinition Width="82"/><ColumnDefinition Width="90"/><ColumnDefinition Width="88"/>
+          </Grid.ColumnDefinitions>
+          <TextBlock Name="FlowColumn" Style="{StaticResource Small}" Text="项目"/>
+          <TextBlock Grid.Column="1" HorizontalAlignment="Right" Text="请求" Style="{StaticResource Small}"/>
+          <TextBlock Grid.Column="2" HorizontalAlignment="Right" Text="非缓存输入" Style="{StaticResource Small}"/>
+          <TextBlock Grid.Column="3" HorizontalAlignment="Right" Text="命中率" Style="{StaticResource Small}"/>
+          <TextBlock Grid.Column="4" HorizontalAlignment="Right" Text="输出" Style="{StaticResource Small}"/>
+          <TextBlock Grid.Column="5" HorizontalAlignment="Right" Text="总 Token" Style="{StaticResource Small}"/>
+        </Grid>
+        <ListBox Grid.Row="6" Name="FlowRows" Padding="0" BorderThickness="0" Background="Transparent"
+            ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Visible">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <Grid Height="46" Margin="10,0,12,0" ToolTip="{Binding Hint}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/><ColumnDefinition Width="84"/><ColumnDefinition Width="90"/>
+                  <ColumnDefinition Width="82"/><ColumnDefinition Width="90"/><ColumnDefinition Width="88"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                  <TextBlock Text="{Binding Title}" FontWeight="SemiBold"/>
+                  <TextBlock Text="{Binding Sub}" Style="{StaticResource Small}" Margin="0,2,0,0"/>
+                </StackPanel>
+                <TextBlock Grid.Column="1" Text="{Binding Requests}" HorizontalAlignment="Right" Foreground="{StaticResource Quiet}"/>
+                <TextBlock Grid.Column="2" Text="{Binding Fresh}" HorizontalAlignment="Right" Foreground="{StaticResource Mint}"/>
+                <TextBlock Grid.Column="3" Text="{Binding Hit}" HorizontalAlignment="Right" Foreground="{StaticResource Blue}"/>
+                <TextBlock Grid.Column="4" Text="{Binding Output}" HorizontalAlignment="Right"/>
+                <TextBlock Grid.Column="5" Text="{Binding Total}" HorizontalAlignment="Right" FontFamily="Segoe UI Semibold"/>
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock Name="FlowEmpty" Grid.Row="6" HorizontalAlignment="Center" Style="{StaticResource Caption}"/>
+        <Border Grid.Row="7" CornerRadius="10" Background="{StaticResource Surface}" Padding="12,5" Margin="0,7,0,0">
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Name="FlowDetail" FontSize="12" Foreground="{StaticResource Mint}"/>
+            <TextBlock Name="FlowWhy" FontSize="12" Margin="0,3,0,0"/>
+            <TextBlock Name="FlowNote" Style="{StaticResource Small}" Margin="0,3,0,0"/>
+          </StackPanel>
+        </Border>
+      </Grid>
+      <Grid Grid.Row="2" Name="Account" Visibility="Collapsed" Margin="23,16,23,16">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="账户每日 Token" FontSize="18" FontWeight="SemiBold"/>
+        <TextBlock Grid.Row="1" Name="OfficialInfo" Margin="0,7,0,14" Style="{StaticResource Caption}"/>
+        <ScrollViewer Grid.Row="2" Name="AccountScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Name="OfficialRows"/>
+        </ScrollViewer>
+        <Border Grid.Row="2" Name="AccountOffline" Visibility="Collapsed" VerticalAlignment="Top"
+                Background="{StaticResource Surface}" CornerRadius="11" Padding="18,16">
+          <StackPanel>
+            <TextBlock Name="AccountReason" TextWrapping="Wrap" FontWeight="SemiBold"/>
+            <TextBlock Style="{StaticResource Caption}" Margin="0,6,0,15" Text="刷新只更新本机记录。你仍可按电脑时区查看本机每日用量。"/>
+            <StackPanel Orientation="Horizontal">
+              <Button Name="AccountSettings" Foreground="{StaticResource Mint}" Background="#1F413C" Margin="0,0,8,0"/>
+              <Button Name="AccountLocal" Foreground="{StaticResource Blue}" Content="查看本机今日用量  ›"/>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+        <TextBlock Grid.Row="3" Name="AccountFooter" Text="按账户接口返回的日期与用量展示，可能存在延迟。本机会话按电脑时区分日，两者独立统计。" Style="{StaticResource Caption}" Margin="0,14,0,0"/>
+      </Grid>
+    </Grid>
+  </Border>
+</Window>

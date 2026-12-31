@@ -1,0 +1,18 @@
+{
+  "name": "codex-pulse",
+  "version": "1.6.1",
+  "author": { "name": "Hanyuan Ma" },
+  "description": "用 Windows 悬浮窗和任务栏监控 Codex 额度、速度与 Token 用量。根据本机历史回测个性化预测，支持低功耗模式、统一设置、运行自检、项目日历和消耗归因。",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Codex Pulse",
+    "shortDescription": "查看额度预测、实时消耗和桌面监控自检",
+    "category": "Productivity",
+    "brandColor": "#238A70",
+    "defaultPrompt": [
+      "显示我的 Codex 桌面悬浮窗",
+      "回测最近 30 天的额度预测，说明当前采用哪种方法",
+      "查看常驻监控的性能、自检结果和模型调用计数"
+    ]
+  }
+}
