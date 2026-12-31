@@ -280,4 +280,10 @@ $end = [DateTimeOffset]::Now.AddHours(-1).ToUnixTimeMilliseconds()
 
 源码目录中运行 `python tests\audit_p2.py` 可独立复算当前会话的耗时、工具排名、恢复和预测，复核本机各模型样本及耗时中位数，并按时间先后回测预测。加 `--quick` 只核对当前会话的计时与缓存。用 `.\build.ps1 -Test` 编译测试程序后，可运行 `.\build\Tests.exe --notice-replay` 静默回放历史终态，验证通知路由与去重。回放不发送系统横幅。
 
-设计参考了 [CodexBar 的额度和本机用量处理](https://github.com/steipete/CodexBar/blob/main/docs/codex.md) 与 [dsh-context 的跨会话查看方式](https://github.com/bowenliang123/dsh-context)。异常分类参考 [Codex 的结构化错误定义](https://github.com/openai/codex/blob/main/codex-rs/protocol/src/protocol.rs)。本程序是独立的 Windows 实现。随附的 Zstandard 1.5.6 x64 动态库来自 MSYS2 UCRT64 发行包，许可见 `plugins/codex-pulse/bin/LICENSE-zstd.txt`。
+设计参考了 [CodexBar 的额度和本机用量处理](https://github.com/steipete/CodexBar/blob/main/docs/codex.md) 与 [dsh-context 的跨会话查看方式](https://github.com/bowenliang123/dsh-context)。异常分类参考 [Codex 的结构化错误定义](https://github.com/openai/codex/blob/main/codex-rs/protocol/src/protocol.rs)。本程序是独立的 Windows 实现。
+
+## 许可证
+
+**Hanyuan Ma** 以 [MIT License](LICENSE) 授权 Codex Pulse（含 v1.6.1）。分发软件副本或实质性部分时，请保留版权声明和许可声明。
+
+随附的 Zstandard 1.5.6 x64 动态库来自 MSYS2 UCRT64 发行包，沿用其 [BSD 许可证](plugins/codex-pulse/bin/LICENSE-zstd.txt)。

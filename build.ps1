@@ -44,7 +44,7 @@ try {
         $zip=Join-Path $base 'CodexPulse-Windows-x64.zip'
         Add-Type -AssemblyName System.IO.Compression.FileSystem
         $files=@(
-          'start.cmd','README.md','install-plugin.ps1','.agents/plugins/marketplace.json',
+          'start.cmd','README.md','LICENSE','install-plugin.ps1','.agents/plugins/marketplace.json',
           'docs/demo/dashboard.png','docs/demo/cache.png','docs/demo/taskbar.png',
           'plugins/codex-pulse/.codex-plugin/plugin.json',
           'plugins/codex-pulse/bin/CodexPulse.exe','plugins/codex-pulse/bin/libzstd.dll',

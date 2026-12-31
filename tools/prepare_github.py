@@ -15,7 +15,7 @@ import verify_release
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "plugins/codex-pulse/.codex-plugin/plugin.json"
 PORTABLE = {
-    "README.md", "start.cmd", "install-plugin.ps1", ".agents/plugins/marketplace.json",
+    "README.md", "LICENSE", "start.cmd", "install-plugin.ps1", ".agents/plugins/marketplace.json",
     "docs/demo/dashboard.png", "docs/demo/cache.png", "docs/demo/taskbar.png", MANIFEST,
     "plugins/codex-pulse/bin/CodexPulse.exe", "plugins/codex-pulse/bin/libzstd.dll",
     "plugins/codex-pulse/bin/LICENSE-zstd.txt", "plugins/codex-pulse/skills/codex-pulse/SKILL.md",
